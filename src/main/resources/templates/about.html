@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${pageTitle})}"></head>
+<body>
+<div th:replace="~{fragments/header :: header(${active})}"></div>
+
+<main>
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="inline-flex rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold tracking-wide text-brand-deep">About</div>
+    <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">회사소개</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-8 text-muted">2020년에 설립된 루트원에이아이 주식회사는 오존소독기 앱, 에그발란스 웹앱, 링크메디인 앱을 개발한 회사입니다.</p>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-6 px-4 pb-16 sm:px-6 lg:grid-cols-5">
+    <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)] lg:col-span-3">
+      <h2 class="text-2xl font-extrabold">우리가 지키는 문장</h2>
+      <p class="mt-3 leading-8 text-muted">Have fun and do good, then the money will come. 즐겁게 만들고, 바르게 쓰이게 하면 사업의 결과도 따라온다는 믿음입니다.</p>
+      <ol class="mt-8 space-y-5 border-l-2 border-[#b7f3f4] pl-5">
+        <li>
+          <strong class="block">2020. 04</strong>
+          <span class="text-muted">루트원에이아이 주식회사 설립</span>
+        </li>
+        <li>
+          <strong class="block">오존소독기</strong>
+          <span class="text-muted">오존소독기 앱 개발</span>
+        </li>
+        <li>
+          <strong class="block">에그발란스</strong>
+          <span class="text-muted">코스톨라니 달걀 단계에 맞춰 목표 비중과 자산 괴리를 보여 주는 웹앱 개발</span>
+        </li>
+        <li>
+          <strong class="block">링크메디인</strong>
+          <span class="text-muted">피부과 병원과 의사를 연결하는 앱 개발</span>
+        </li>
+        <li>
+          <strong class="block">교육용 앱 플랫폼</strong>
+          <span class="text-muted">아이들을 위한 교육용 앱 플랫폼 연구·개발</span>
+        </li>
+      </ol>
+    </article>
+
+    <div class="space-y-6 lg:col-span-2">
+      <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <h3 class="text-xl font-extrabold">대표</h3>
+        <p class="mt-3 leading-7 text-muted">권일근 대표는 LG전자 TV 연구소장과 IT 사업부장, LG이노텍 CTO를 지냈고, 머신러닝을 공부한 뒤 앱과 웹앱을 개발하고 있습니다.</p>
+      </article>
+      <article class="overflow-hidden rounded-3xl border border-white bg-white/80 p-4 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <picture>
+          <source media="(max-width: 767px), (orientation: portrait)" th:srcset="@{/img/home_port.jpg}">
+          <img th:src="@{/img/home_land.jpg}" alt="ROOTONE AI 브랜드 비주얼" class="w-full rounded-2xl">
+        </picture>
+      </article>
+      <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <h3 class="text-xl font-extrabold">회사 정보</h3>
+        <dl class="mt-4 space-y-2 text-sm leading-7 text-muted">
+          <div th:text="${companyName}">루트원에이아이 주식회사</div>
+          <div>대표 <span th:text="${ceoName}">권일근</span></div>
+          <div>사업자등록번호 <span th:text="${businessNumber}">616-88-01495</span></div>
+          <div>설립 2020년 4월</div>
+          <div th:text="${companyAddress}">주소</div>
+          <div>대표번호 <span th:text="${companyPhone}">070-4870-5951</span></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <h2 class="text-3xl font-extrabold tracking-tight">Happy Business의 네 가지 기준</h2>
+    <p class="mt-3 max-w-3xl leading-7 text-muted">브랜드 비주얼에 담긴 가치입니다. 목적에서 시작해 몰입하고, 다시 일어서며, 친절하게 이어지는 운영을 지향합니다.</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <div class="text-xs font-extrabold tracking-[0.12em] text-brand uppercase">Purpose</div>
+        <h3 class="mt-2 text-xl font-extrabold">목적</h3>
+        <p class="mt-3 leading-7 text-muted">무엇을 위해 만드는지 먼저 분명히 합니다. 제품의 출발점은 실제 사용 현장입니다.</p>
+      </article>
+      <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <div class="text-xs font-extrabold tracking-[0.12em] text-brand uppercase">Engagement</div>
+        <h3 class="mt-2 text-xl font-extrabold">몰입</h3>
+        <p class="mt-3 leading-7 text-muted">복잡한 기능보다, 다시 열고 싶은 앱과 웹앱 경험을 설계합니다.</p>
+      </article>
+      <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <div class="text-xs font-extrabold tracking-[0.12em] text-brand uppercase">Resilience</div>
+        <h3 class="mt-2 text-xl font-extrabold">회복탄력성</h3>
+        <p class="mt-3 leading-7 text-muted">시행착오를 다음 개선의 입력으로 바꿉니다.</p>
+      </article>
+      <article class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <div class="text-xs font-extrabold tracking-[0.12em] text-brand uppercase">Kindness</div>
+        <h3 class="mt-2 text-xl font-extrabold">친절</h3>
+        <p class="mt-3 leading-7 text-muted">사용자가 이해하기 쉬운 흐름과 화면으로 안내합니다.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

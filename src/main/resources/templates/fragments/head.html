@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ROOTONE AI는 오존소독기 앱, 에그발란스 웹앱, 링크메디인 앱을 개발한 회사입니다.">
+  <title th:text="${pageTitle}">ROOTONE AI</title>
+  <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+</html>

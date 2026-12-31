@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@source "../resources/templates/**/*.html";
+@source "../resources/static/js/**/*.js";
+
+@theme {
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-brand: #1d6fd8;
+  --color-brand-deep: #0f4ea8;
+  --color-ink: #12141a;
+  --color-muted: #5c6570;
+  --color-line: rgb(18 20 26 / 0.08);
+  --color-wash: #e7fbfb;
+  --color-cyan-soft: #dbffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 82% 8%, rgb(120 220 230 / 0.28), transparent 28%),
+      linear-gradient(180deg, #ffffff 0%, #f4ffff 42%, #e7fbfb 100%);
+    min-height: 100vh;
+  }
+}

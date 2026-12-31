@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${pageTitle})}"></head>
+<body>
+<div th:replace="~{fragments/header :: header(${active})}"></div>
+
+<main>
+  <section class="border-b border-line bg-[#f7ffff]" aria-label="ROOTONE AI 브랜드 이미지">
+    <picture>
+      <source media="(max-width: 767px), (orientation: portrait)" th:srcset="@{/img/home_port.jpg}">
+      <img th:src="@{/img/home_land.jpg}" alt="ROOTONE AI 브랜드 비주얼. Have fun and do good, then the money will come." class="mx-auto block max-h-[calc(100vh-76px)] w-full object-contain">
+    </picture>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+    <div class="inline-flex rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold tracking-wide text-brand-deep">Apps, Web Apps &amp; AI</div>
+    <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">현장에 필요한<br>앱과 웹앱을 만듭니다</h1>
+    <p class="mx-auto mt-5 max-w-3xl text-base leading-8 text-muted sm:text-lg">루트원에이아이는 오존소독기 앱, 코스톨라니 달걀 단계에 맞춰 목표 비중과 괴리를 보여 주는 에그발란스 웹앱, 피부과 병원과 의사를 연결하는 링크메디인 앱을 개발했습니다.</p>
+    <p class="mt-6 text-base italic text-ink">“Have fun and do good, then the money will come.”</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a th:href="@{/services}" class="rounded-full bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-brand-deep">서비스·솔루션</a>
+      <a th:href="@{/contact}" class="rounded-full border border-ink/15 bg-white/80 px-5 py-3 text-sm font-bold text-ink hover:border-ink">문의하기</a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight">서비스·솔루션</h2>
+        <p class="mt-2 max-w-2xl leading-7 text-muted">앱, 웹앱, 교육 플랫폼, 디바이스 연동까지 실제 사용 현장에 맞춰 만듭니다.</p>
+      </div>
+      <a th:href="@{/services}" class="text-sm font-bold text-brand hover:text-brand-deep">전체 보기</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <article th:each="service : ${services}" class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <div class="text-xs font-extrabold tracking-[0.12em] text-brand uppercase" th:text="${service.kicker}">Apps</div>
+        <h3 class="mt-2 text-xl font-extrabold" th:text="${service.title}">서비스</h3>
+        <p class="mt-3 leading-7 text-muted" th:text="${service.summary}">요약</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight">수행사례</h2>
+        <p class="mt-2 max-w-2xl leading-7 text-muted">루트원에이아이가 만들고 연구·개발해 온 제품입니다.</p>
+      </div>
+      <a th:href="@{/cases}" class="text-sm font-bold text-brand hover:text-brand-deep">전체 보기</a>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <article th:each="item : ${cases}" class="rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+        <div class="text-xs font-extrabold tracking-[0.12em] text-brand uppercase" th:text="${item.kicker}">App</div>
+        <h3 class="mt-2 text-xl font-extrabold" th:text="${item.title}">사례</h3>
+        <p class="mt-3 leading-7 text-muted" th:text="${item.summary}">요약</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight">공지사항</h2>
+        <p class="mt-2 leading-7 text-muted">홈페이지와 제품 관련 소식을 전합니다.</p>
+      </div>
+      <a th:href="@{/notices}" class="text-sm font-bold text-brand hover:text-brand-deep">전체 보기</a>
+    </div>
+    <div class="overflow-hidden rounded-3xl border border-white bg-white/80 shadow-[0_18px_50px_rgba(16,64,92,0.08)]">
+      <a th:each="notice : ${notices}" th:href="@{/notices/{id}(id=${notice.id})}" class="flex flex-col gap-2 border-b border-line px-6 py-5 last:border-b-0 hover:bg-cyan-soft/40 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-3">
+          <span th:if="${notice.pinned}" class="rounded-full bg-brand/10 px-2 py-1 text-xs font-bold text-brand">공지</span>
+          <span class="font-bold text-ink" th:text="${notice.title}">제목</span>
+        </div>
+        <time class="text-sm text-muted" th:text="${#temporals.format(notice.publishedOn, 'yyyy.MM.dd')}">2026.12.31</time>
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+    <div class="rounded-[1.6rem] bg-gradient-to-br from-[#12324f] via-brand to-[#49c5c8] px-6 py-10 text-white shadow-[0_18px_50px_rgba(16,64,92,0.08)] sm:px-10">
+      <p class="text-2xl font-extrabold leading-snug sm:text-3xl">Have fun and do good,<br>then the money will come.</p>
+      <a th:href="@{/contact}" class="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-deep">협업 문의하기</a>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

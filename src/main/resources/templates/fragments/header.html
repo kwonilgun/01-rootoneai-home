@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header(active)" class="sticky top-0 z-40 border-b border-line bg-white/80 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a th:href="@{/}" class="flex items-center gap-3 text-ink no-underline">
+      <img th:src="@{/img/logo.png}" alt="ROOTONE AI 로고" class="h-10 w-10 rounded-full object-cover">
+      <span class="text-sm font-extrabold tracking-[0.08em] sm:text-base">ROOTONE <span class="text-brand">AI</span></span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="주요 메뉴">
+      <a th:href="@{/about}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'about'} ? 'text-brand'">회사소개</a>
+      <a th:href="@{/services}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'services'} ? 'text-brand'">서비스·솔루션</a>
+      <a th:href="@{/cases}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'cases'} ? 'text-brand'">수행사례</a>
+      <a th:href="@{/notices}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'notices'} ? 'text-brand'">공지사항</a>
+      <a th:href="@{/contact}" class="ml-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand-deep">문의하기</a>
+    </nav>
+
+    <button id="menu-toggle" type="button" class="inline-flex items-center rounded-full border border-line px-3 py-2 text-sm font-bold lg:hidden" aria-controls="mobile-nav" aria-expanded="false">
+      메뉴
+    </button>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-line bg-white lg:hidden">
+    <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="모바일 메뉴">
+      <a th:href="@{/about}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'about'} ? 'bg-cyan-soft text-brand'">회사소개</a>
+      <a th:href="@{/services}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'services'} ? 'bg-cyan-soft text-brand'">서비스·솔루션</a>
+      <a th:href="@{/cases}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'cases'} ? 'bg-cyan-soft text-brand'">수행사례</a>
+      <a th:href="@{/notices}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'notices'} ? 'bg-cyan-soft text-brand'">공지사항</a>
+      <a th:href="@{/contact}" class="rounded-xl bg-brand px-3 py-3 text-center text-sm font-bold text-white">문의하기</a>
+    </nav>
+  </div>
+</header>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${pageTitle})}"></head>
+<body>
+<div th:replace="~{fragments/header :: header(${active})}"></div>
+
+<main>
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+    <a th:href="@{/notices}" class="text-sm font-bold text-brand hover:text-brand-deep">공지사항 목록</a>
+    <article class="mt-6 rounded-3xl border border-white bg-white/80 p-6 shadow-[0_18px_50px_rgba(16,64,92,0.08)] sm:p-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span th:if="${notice.pinned}" class="rounded-full bg-brand/10 px-2 py-1 text-xs font-bold text-brand">공지</span>
+        <time class="text-sm text-muted" th:text="${#temporals.format(notice.publishedOn, 'yyyy.MM.dd')}">2026.12.31</time>
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight" th:text="${notice.title}">제목</h1>
+      <div class="mt-6 whitespace-pre-line leading-8 text-muted" th:text="${notice.content}">내용</div>
+    </article>
+  </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
