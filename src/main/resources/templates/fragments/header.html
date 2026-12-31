@@ -9,11 +9,11 @@
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label="주요 메뉴">
-      <a th:href="@{/about}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'about'} ? 'text-brand'">회사소개</a>
-      <a th:href="@{/services}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'services'} ? 'text-brand'">서비스·솔루션</a>
-      <a th:href="@{/cases}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'cases'} ? 'text-brand'">수행사례</a>
-      <a th:href="@{/notices}" class="rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand" th:classappend="${active == 'notices'} ? 'text-brand'">공지사항</a>
-      <a th:href="@{/contact}" class="ml-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand-deep">문의하기</a>
+      <a th:href="@{/about}" th:class="${active == 'about'} ? 'rounded-full bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-deep' : 'rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand'">회사소개</a>
+      <a th:href="@{/services}" th:class="${active == 'services'} ? 'rounded-full bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-deep' : 'rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand'">서비스·솔루션</a>
+      <a th:href="@{/cases}" th:class="${active == 'cases'} ? 'rounded-full bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-deep' : 'rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand'">수행사례</a>
+      <a th:href="@{/notices}" th:class="${active == 'notices'} ? 'rounded-full bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-deep' : 'rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand'">공지사항</a>
+      <a th:href="@{/contact}" th:class="${active == 'contact'} ? 'rounded-full bg-brand px-3 py-2 text-sm font-bold text-white hover:bg-brand-deep' : 'rounded-full px-3 py-2 text-sm font-semibold text-ink hover:text-brand'">문의하기</a>
     </nav>
 
     <button id="menu-toggle" type="button" class="inline-flex items-center rounded-full border border-line px-3 py-2 text-sm font-bold lg:hidden" aria-controls="mobile-nav" aria-expanded="false">
@@ -23,11 +23,11 @@
 
   <div id="mobile-nav" class="hidden border-t border-line bg-white lg:hidden">
     <nav class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="모바일 메뉴">
-      <a th:href="@{/about}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'about'} ? 'bg-cyan-soft text-brand'">회사소개</a>
-      <a th:href="@{/services}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'services'} ? 'bg-cyan-soft text-brand'">서비스·솔루션</a>
-      <a th:href="@{/cases}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'cases'} ? 'bg-cyan-soft text-brand'">수행사례</a>
-      <a th:href="@{/notices}" class="rounded-xl px-3 py-3 text-sm font-semibold" th:classappend="${active == 'notices'} ? 'bg-cyan-soft text-brand'">공지사항</a>
-      <a th:href="@{/contact}" class="rounded-xl bg-brand px-3 py-3 text-center text-sm font-bold text-white">문의하기</a>
+      <a th:href="@{/about}" th:class="${active == 'about'} ? 'rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white' : 'rounded-xl px-3 py-3 text-sm font-semibold'">회사소개</a>
+      <a th:href="@{/services}" th:class="${active == 'services'} ? 'rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white' : 'rounded-xl px-3 py-3 text-sm font-semibold'">서비스·솔루션</a>
+      <a th:href="@{/cases}" th:class="${active == 'cases'} ? 'rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white' : 'rounded-xl px-3 py-3 text-sm font-semibold'">수행사례</a>
+      <a th:href="@{/notices}" th:class="${active == 'notices'} ? 'rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white' : 'rounded-xl px-3 py-3 text-sm font-semibold'">공지사항</a>
+      <a th:href="@{/contact}" th:class="${active == 'contact'} ? 'rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white' : 'rounded-xl px-3 py-3 text-sm font-semibold'">문의하기</a>
     </nav>
   </div>
 </header>
