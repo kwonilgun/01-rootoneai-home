@@ -33,12 +33,12 @@ public class SiteModelAdvice {
 
 	@ModelAttribute("companyAddress")
 	public String companyAddress() {
-		return "경기도 시흥시 시청로 33, 803호 (장현동, 시티프론트 561 The Six)";
+		return "경기도 하남시 미사강변로 165 현대 클러스터 한강미사 3차 BA301호";
 	}
 
 	@ModelAttribute("companyPhone")
 	public String companyPhone() {
-		return "070-4870-5951";
+		return "070-7593-1874";
 	}
 
 }
